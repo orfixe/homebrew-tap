@@ -1,9 +1,9 @@
 cask "flingport" do
-  version "0.13.4"
-  sha256 "d1fd2d2997534c1d43ab5463e69a1aec3733df7ec97ac6022540d956f95840f0"
+  version "0.13.5"
+  sha256 "cd936b13cc13191c52624eb860ba1d7d37af0dbe2846f7adbb905b0c978bcd9f"
 
   url "https://github.com/orfixe/flingport/releases/download/v#{version}/Flingport-#{version}-mac.zip"
-  name "Flingport"
+  name "FlingPort"
   desc "TV remote and casting for Chromecast, Google TV, Android TV and smart TVs"
   homepage "https://github.com/orfixe/flingport"
 
@@ -14,15 +14,17 @@ cask "flingport" do
 
   depends_on macos: :sonoma
 
+  # The folder in the zip is "FlingPort Installer.app" from 0.13.5 on (macos/build-installer.sh), with
+  # exactly these capitals: a volume that tells capitals apart finds no "Flingport Installer.app".
   installer script: {
     executable: "/usr/bin/env",
     args:       [
       "FLING_PORT_TAG=v#{version}",
-      "FLING_PORT_BUNDLED=#{staged_path}/Flingport Installer.app/Contents/Resources/Flingport.app.zip",
+      "FLING_PORT_BUNDLED=#{staged_path}/FlingPort Installer.app/Contents/Resources/Flingport.app.zip",
       "FLING_PORT_NO_BREW=1",
       "FLING_PORT_NO_LAUNCH=1",
       "/bin/bash",
-      "#{staged_path}/Flingport Installer.app/Contents/Resources/install.sh",
+      "#{staged_path}/FlingPort Installer.app/Contents/Resources/install.sh",
     ],
   }
 
@@ -48,7 +50,7 @@ cask "flingport" do
   ]
 
   caveats <<~EOS
-    Flingport is installed to ~/Applications/Flingport.app after its signature is checked
+    FlingPort is installed to ~/Applications/Flingport.app after its signature is checked
     against the release's signed SHA256SUMS.txt. It is signed ad hoc, not notarized by Apple.
   EOS
 end
