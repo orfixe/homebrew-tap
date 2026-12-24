@@ -1,6 +1,6 @@
 cask "flingport" do
-  version "1.1.0"
-  sha256 "96056f248c6a7037e1e6d2dae17bb928b38ab2da46a509483d7223fd1b2ab47a"
+  version "1.1.1"
+  sha256 "f4222f1b676e19946e4280f34e6c5c31cf3e11522207b3c4f6aff3ef20d49fa8"
 
   url "https://github.com/orfixe/flingport/releases/download/v#{version}/Flingport-#{version}-mac.zip"
   name "FlingPort"
